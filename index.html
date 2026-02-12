@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hug Day – Miss Janemaan</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    height:100vh;
+    overflow:hidden;
+    animation:heartbeat 2s infinite;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.01);}
+}
+
+/* FLOATING HEARTS (BEHIND CONTENT) */
+.floating{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+}
+.floating span{
+    position:absolute;
+    bottom:-20px;
+    font-size:22px;
+    animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* SLIDES */
+.slide{
+    width:100vw;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:#fff;
+    padding:20px;
+    position:relative;
+    z-index:2;
+}
+
+.hidden{display:none;}
+
+h1{
+    font-size:2.2rem;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:1.1rem;
+    max-width:330px;
+    line-height:1.7;
+}
+
+.heart{
+    font-size:90px;
+    cursor:pointer;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* LETTER */
+.letter{
+    background:#fff;
+    color:#333;
+    padding:22px;
+    border-radius:12px;
+    max-width:330px;
+    font-family:'Comic Sans MS', cursive;
+    animation:openLetter 1.2s ease;
+}
+@keyframes openLetter{
+    from{transform:scale(0.5);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* REACTIONS (FIXED) */
+.reactions{
+    z-index:3;
+}
+.reactions button{
+    font-size:34px;
+    margin:12px;
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+.reactions span{
+    margin-top:15px;
+    display:block;
+    font-size:1.1rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<div class="floating" id="floating"></div>
+
+<!-- SLIDE 1 -->
+<div class="slide" id="slide1">
+    <h1>Tap the Heart 💖</h1>
+    <p>A gentle hug is waiting for<br><b>Miss Nandini</b></p>
+    <div class="heart" onclick="unlock()">💗</div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide hidden" id="slide2">
+    <h1>🤗 Happy Hug Day</h1>
+    <p id="typeText"></p>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide hidden" id="slide3">
+    <h1>💌 A Letter For You</h1>
+    <div class="letter">
+        Dear Joru,<br><br>
+        This hug is wrapped in care,
+        comfort and warmth.
+        Whenever you feel low,
+        remember someone is
+        silently hugging you tight 🤍
+        <br><br> {chota hee bana paya sorry} <br>
+        Happy Hug Day 🌸
+    </div>
+</div>
+
+<!-- SLIDE 4 (FIXED & VISIBLE) -->
+<div class="slide hidden" id="slide4">
+    <h1>How did this hug feel? 💕</h1>
+    <div class="reactions">
+        <button onclick="react('Warm 🤍')">🤗</button>
+        <button onclick="react('Loved 💞')">🥹</button>
+        <button onclick="react('Blushing 😳')">😳</button>
+        <span id="reactionText"></span>
+    </div>
+</div>
+
+<script>
+/* FLOATING HEARTS */
+for(let i=0;i<22;i++){
+    let s=document.createElement("span");
+    s.innerHTML="💗";
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDelay=Math.random()*5+"s";
+    document.getElementById("floating").appendChild(s);
+}
+
+/* UNLOCK */
+function unlock(){
+    slide1.classList.add("hidden");
+    slide2.classList.remove("hidden");
+    typeWriter();
+}
+
+/* TYPEWRITER (SLOW) */
+let text="Miss Nandini, This is a gentle hug wrapped in care, comfort and a smile, JUST FOR YOU MY LOVE 🤍";
+let i=0;
+
+function typeWriter(){
+    if(i<text.length){
+        typeText.innerHTML+=text.charAt(i)==="\n"?"<br>":text.charAt(i);
+        i++;
+        setTimeout(typeWriter,90);
+    }else{
+        setTimeout(()=>{
+            slide2.classList.add("hidden");
+            slide3.classList.remove("hidden");
+        },4000);
+
+        setTimeout(()=>{
+            slide3.classList.add("hidden");
+            slide4.classList.remove("hidden");
+        },9000);
+    }
+}
+
+/* REACTION */
+function react(msg){
+    reactionText.innerText="You felt: " + msg;
+}
+</script>
+
+</body>
+</html>
+
